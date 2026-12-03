@@ -1,5 +1,13 @@
 # Spring Data JPA Wordpress
 
+[![Maven Build](https://github.com/dboeckli/sdjpa-wordpress/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/sdjpa-wordpress/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-wordpress&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-wordpress)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-wordpress&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-wordpress)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-wordpress&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-wordpress)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-wordpress&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-wordpress)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_sdjpa-wordpress&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_sdjpa-wordpress)
+
 Spring Boot 4 / Spring Data JPA demo project on Java 25, demonstrating JPA legacy database
 mapping of the WordPress schema: the entities `Comment`, `CommentMeta`, `User` and `UserMeta`
 map to the existing WordPress tables without modifying the original schema, against H2
@@ -198,51 +206,15 @@ provides MySQL.
 Allow the kit source (GitHub without cloning):
 
 ```powershell
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ```
 
 Start a new sandbox:
 
 ```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-opencode-tooling:latest `
+sbx run docker.io/domboeckli/sbx-opencode:latest `
     --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro"
-```
-
-Start the sandbox with Kubernetes support:
-
-```powershell
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-opencode-tooling:latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro" `
-    "$env:USERPROFILE\.kube:ro"
-```
-
-Claude Code (Home) and Mammouth Code variants:
-
-```powershell
-sbx run claude `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.cloudsmith.io/dboeckli/sbx/sbx-claude-tooling:latest `
-    --skills=off `
-    --static-mcp idea `
-    . `
-    "C:\development\maven-repo:ro"
-```
-
-```powershell
-sbx run "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=mammouth-agent" `
-    --kit-arg imageTag=latest `
-    --skills=off `
-    --static-mcp idea `
+    --static-mcp idea,k8s,docker `
     . `
     "C:\development\maven-repo:ro"
 ```
@@ -263,3 +235,8 @@ one) or start via `./mvnw spring-boot:run -Dspring-boot.run.profiles=h2`.
 The sandbox mounts the repo via filesystem passthrough, which blocks symlinks — Spotless's `npm install`
 (prettier) would fail with `EPERM` unless npm skips bin links. The kit sets `npm_config_bin_links=false`
 globally, so no manual export is needed.
+
+## Credits
+
+Many thanks to **John Thompson** ([@springframeworkguru](https://github.com/springframeworkguru), [springframework.guru](https://springframework.guru))
+for his excellent Spring Framework / Spring Data courses on Udemy.
